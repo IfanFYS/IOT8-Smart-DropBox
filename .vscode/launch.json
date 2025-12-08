@@ -1,0 +1,24 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "C/C++ Runner: Debug Session",
+      "type": "cppdbg",
+      "request": "launch",
+      "args": [],
+      "stopAtEntry": false,
+      "externalConsole": true,
+      "cwd": "c:/Users/fatha/OneDrive/Documents/TugasKuliah/Semester5/IoT/PAKelompok8/IOT8-Smart-DropBox",
+      "program": "c:/Users/fatha/OneDrive/Documents/TugasKuliah/Semester5/IoT/PAKelompok8/IOT8-Smart-DropBox/build/Debug/outDebug",
+      "MIMode": "gdb",
+      "miDebuggerPath": "gdb",
+      "setupCommands": [
+        {
+          "description": "Enable pretty-printing for gdb",
+          "text": "-enable-pretty-printing",
+          "ignoreFailures": true
+        }
+      ]
+    }
+  ]
+}

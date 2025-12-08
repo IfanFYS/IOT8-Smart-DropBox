@@ -181,7 +181,7 @@ The integration of **Deep Sleep** ensures energy efficiency, making the device p
 
 #### **Blynk Dashboard (Mobile)**
 
-<a href="https://ibb.co.com/7dP7g6rp"><img src="https://i.ibb.co.com/Q3Ls81YH/1d39df0e-b124-4c1a-bfb7-7a417379a067-1.jpg" alt="1d39df0e-b124-4c1a-bfb7-7a417379a067-1" border="0"></a><br /><a target='_blank' href='https://dedupelist.com/'>remove duplicate lines free</a><br />
+<a href="https://ibb.co.com/7dP7g6rp"><img src="https://i.ibb.co.com/Q3Ls81YH/1d39df0e-b124-4c1a-bfb7-7a417379a067-1.jpg" alt="1d39df0e-b124-4c1a-bfb7-7a417379a067-1" border="0"></a>
 ---
 
 ***Internet of Things Practicum - Digital Laboratory DTE FTUI - Odd Semester 2025***

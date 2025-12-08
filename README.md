@@ -175,13 +175,16 @@ The integration of **Deep Sleep** ensures energy efficiency, making the device p
 
 <a href="https://ibb.co.com/bMnPzbG4"><img src="https://i.ibb.co.com/NdzsZTG0/Screenshot-2025-12-07-235637.png" alt="Screenshot-2025-12-07-235637" border="0"></a>
 
-#### **Blynk Dashboard**
+#### **Blynk Dashboard (PC)**
 
 <a href="https://ibb.co.com/8gdqj5W5"><img src="https://i.ibb.co.com/LdJmCtLt/Screenshot-2025-12-08-114037.png" alt="Screenshot-2025-12-08-114037" border="0"></a>
 
+#### **Blynk Dashboard (Mobile)**
+
+<a href="https://ibb.co.com/7dP7g6rp"><img src="https://i.ibb.co.com/Q3Ls81YH/1d39df0e-b124-4c1a-bfb7-7a417379a067-1.jpg" alt="1d39df0e-b124-4c1a-bfb7-7a417379a067-1" border="0"></a><br /><a target='_blank' href='https://dedupelist.com/'>remove duplicate lines free</a><br />
 ---
 
-***Internet of Things Practicum - Odd Semester 2025***
+***Internet of Things Practicum - Digital Laboratory DTE FTUI - Odd Semester 2025***
 
 
 

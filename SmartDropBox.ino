@@ -8,9 +8,9 @@
    ========================================== */
 
 #define BLYNK_PRINT Serial
-#define BLYNK_TEMPLATE_ID "TMPL6Ls61aqF5"
-#define BLYNK_TEMPLATE_NAME "PA IOT Smart DropBox"
-#define BLYNK_AUTH_TOKEN "3MmbpwLaLNSVdvk_ZWh8hdNWxqQnWIOC"
+#define BLYNK_TEMPLATE_ID ""
+#define BLYNK_TEMPLATE_NAME ""
+#define BLYNK_AUTH_TOKEN "
 
 #include <WiFi.h>
 #include <WiFiClient.h>

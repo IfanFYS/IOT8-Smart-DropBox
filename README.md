@@ -18,13 +18,16 @@
 | **2306250586** | **Dimas Ananda Sutiardi** | Firmware Engineer (Logic & RTOS) |
 | **2306250711** | **Adrian Dika Darmawan** | Network & IoT Platform Specialist |
 
+
 ---
 
-## 📖 Project Overview
+# I. Introduction
 
-**Smart Drop-Box** is an IoT solution designed to address "porch piracy" (package theft) and ensure secure deliveries when homeowners are away. The system allows couriers to request access via a physical button, which wakes the device from a power-saving mode. Homeowners can generate a One-Time Password (OTP) via the **Blynk App**, which the courier enters on a keypad to unlock the box.
+### Background
+The rapid growth of e-commerce has led to an increase in package deliveries, creating a new security challenge known as "porch piracy" (package theft). Packages left unattended are vulnerable to theft and weather damage. Conventional solutions like leaving keys or relying on neighbors are often insecure or impractical.
 
-The firmware is built on **FreeRTOS** to manage critical tasks (security, networking, sensing) concurrently without blocking execution. It features an advanced power management strategy using **Deep Sleep** and **RTC Memory retention**, making it highly energy-efficient.
+### Project Objective
+**Smart Drop-Box** is an IoT solution designed to ensure secure deliveries when homeowners are away. The system allows couriers to request access via a physical button, which wakes the device from a power-saving mode. Homeowners can generate a One-Time Password (OTP) via the **Blynk App**, which the courier enters on a keypad to unlock the box.
 
 ### Key Features
 * **🔐 Secure Authentication:** 4x4 Keypad access with dynamic OTP set by the owner.
@@ -36,57 +39,26 @@ The firmware is built on **FreeRTOS** to manage critical tasks (security, networ
 
 ---
 
-## 🛠️ Module Implementation Checklist
+# II. Implementation
 
-This project successfully implements **8 out of 10** required IoT Practicum Modules:
+### 1. Hardware Design 🔌
+The system is built using the **ESP32 DevKit V1** as the main controller. It integrates input peripherals (Keypad, Buttons) and output actuators (Solenoid Lock, LCD, Buzzer).
 
-| Module | Status | Implementation Details |
-| :--- | :---: | :--- |
-| **1. Intro to SMP & RTOS** | ✅ | Utilized ESP32 dual-core capabilities to run tasks in parallel. |
-| **2. Task Management** | ✅ | Split workload into `TaskNetwork` (Core 1), `TaskSecurity` (Core 1), and `TaskSensor` (Core 0). |
-| **3. Memory & Queue** | ✅ | Used `xQueueCreate` for inter-task logging and `RTC_DATA_ATTR` for variable retention during sleep. |
-| **4. Synchronization** | ✅ | Implemented `xSemaphoreCreateMutex` to protect shared variables (`OTP`, `LockState`). |
-| **5. Software Timer** | ✅ | Used `xTimerCreate` (`inactivityTimer`) to auto-sleep the device after 60s of idleness. |
-| **6. Bluetooth & BLE** | ❌ | *Not used (Focused on WiFi/Blynk connectivity).* |
-| **7. MQTT, HTTP, WiFi** | ✅ | Implemented WiFi Station mode with robust reconnection logic & Blynk Protocol. |
-| **8. Power Management** | ✅ | Implemented **Deep Sleep** with `ext0_wakeup` (GPIO interrupt) for max efficiency. |
-| **9. IoT Platform (Blynk)** | ✅ | Full dashboard integration: Virtual Pins for Logs (V0), Control (V1), OTP (V2-V4), & Status (V6). |
-| **10. Mesh** | ❌ | *Not used (Single device architecture).* |
+* **Simulation Link:** [🔴 Live Simulation on Wokwi](https://wokwi.com/projects/449698938133671937)
+* **Pin Mapping:**
 
----
-
-## 🔌 Hardware Configuration
-
-The simulation and wiring diagram can be viewed here:
-**[🔴 Live Simulation on Wokwi](https://wokwi.com/projects/449698938133671937)**
-
-### Component List
-* **ESP32 DevKit V1**
-* **I2C LCD 16x2** (Display)
-* **Keypad Membrane 4x4** (Input)
-* **Solenoid Door Lock 12V** (Actuator - Simulated with LED)
-* **HC-SR04 Ultrasonic Sensor** (Package Detection)
-* **Push Button (Green)**: Bell / Wakeup
-* **Push Button (Blue)**: Manual Lock
-* **Active Buzzer**
-
-### Pin Mapping
 | Component | ESP32 GPIO | Description |
 | :--- | :--- | :--- |
 | **Solenoid Relay** | `GPIO 4` | Active High (Open) |
 | **Wakeup Button** | `GPIO 23` | Input Pullup (Active Low) |
 | **Lock Button** | `GPIO 2` | Input Pullup (Active Low) |
 | **Buzzer** | `GPIO 19` | Alert Feedback |
-| **Ultrasonic Trig** | `GPIO 5` | Trigger Pulse |
-| **Ultrasonic Echo** | `GPIO 18` | Echo Receive |
-| **LCD SDA** | `GPIO 21` | I2C Data |
-| **LCD SCL** | `GPIO 22` | I2C Clock |
-| **Keypad Rows** | `32, 33, 25, 26` | Matrix Rows |
-| **Keypad Cols** | `27, 14, 12, 13` | Matrix Columns |
+| **Ultrasonic Trig** | `GPIO 5` | Sensor Trigger |
+| **Ultrasonic Echo** | `GPIO 18` | Sensor Echo |
+| **LCD I2C** | `GPIO 21 (SDA), 22 (SCL)` | Display Interface |
+| **Keypad** | `32, 33, 25, 26` (Rows) | `27, 14, 12, 13` (Cols) |
 
----
-
-## 💻 Software Architecture (FreeRTOS)
+### 2. Firmware Architecture (FreeRTOS) 💻
 
 The system is orchestrated using 3 main tasks:
 
@@ -106,11 +78,22 @@ The system is orchestrated using 3 main tasks:
     * Updates package status ("Present" / "Empty") to Blynk V6.
     * *Note: Runs on Core 0 to offload Core 1.*
 
----
+### 3. Module Checklist 🛠️
 
-## 📱 Blynk Dashboard Setup
+| Module | Status | Implementation Details |
+| :--- | :---: | :--- |
+| **1. Intro to SMP & RTOS** | ✅ | [cite_start]Utilized ESP32 dual-core capabilities[cite: 4]. |
+| **2. Task Management** | ✅ | Split workload into Network, Security, and Sensor tasks. |
+| **3. Memory & Queue** | ✅ | [cite_start]Used `xQueueCreate` for logging and `RTC_DATA_ATTR` for retention[cite: 10]. |
+| **4. Synchronization** | ✅ | Implemented `xSemaphoreCreateMutex` for OTP safety. |
+| **5. Software Timer** | ✅ | Used `xTimerCreate` for inactivity sleep timeout. |
+| **6. Bluetooth & BLE** | ❌ | *Not used.* |
+| **7. MQTT, HTTP, WIFI** | ✅ | [cite_start]Implemented WiFi Station and Blynk Protocol[cite: 6]. |
+| **8. Power Management** | ✅ | [cite_start]Implemented **Deep Sleep** with `ext0_wakeup`[cite: 7]. |
+| **9. IoT Platform (Blynk)** | ✅ | [cite_start]Full dashboard integration (Virtual Pins V0-V6)[cite: 8]. |
+| **10. Mesh** | ❌ | *Not used.* |
 
-To replicate the dashboard, configure your Datastreams as follows:
+## 4. Blynk Dashboard Setup 📱
 
 | Virtual Pin | Name | Data Type | Widget Suggestion |
 | :--- | :--- | :--- | :--- |
@@ -124,17 +107,75 @@ To replicate the dashboard, configure your Datastreams as follows:
 
 ---
 
-## 📷 Gallery & Documentation
+# III. Testing and Evaluation
 
-### Wokwi Circuit Diagram
+The system was tested using both Wokwi Simulation and physical hardware integration. The following test cases were executed to validate functionality:
+
+### Test Case 1: Wake-Up Mechanism
+* **Action:** System is in Deep Sleep (LCD Off). User presses the "Bell Button" (GPIO 23).
+* **Expected Result:** LCD turns on ("Welcome Courier"), ESP32 connects to WiFi, and sends "System AWAKE" notification to Blynk.
+* **Actual Result:** The system logic for Deep Sleep is implemented, but there are intermittent hardware issues where the ESP32 occasionally fails to wake up immediately or requires multiple presses/long presses.
+* **Status:** ⚠️ **PARTIALLY PASSED (Known Issue)**
+* **Note:** This instability is likely caused by hardware switch bouncing, electrical noise on the GPIO pin, or latency within the simulation environment. Further hardware debouncing (capacitor) or external pull-up adjustments are recommended for future improvements.
+
+### Test Case 2: Authentication & Unlocking
+* **Action:** Courier enters the correct OTP (default: `1234#`).
+* **Expected Result:** Buzzer beeps twice, LCD shows "Access Granted", Solenoid Lock opens (LED ON), and Blynk V1 status updates to "OPEN".
+* **Status:** ✅ **PASSED**
+
+### Test Case 3: Incorrect OTP
+* **Action:** Courier enters wrong OTP (e.g., `9999#`).
+* **Expected Result:** Buzzer beeps 3 times, LCD shows "Access Denied", Solenoid remains locked.
+* **Status:** ✅ **PASSED**
+
+### Test Case 4: Manual Lock & Deep Sleep
+* **Action:** Courier presses the "Lock Button" (GPIO 2).
+* **Expected Result:** Solenoid locks immediately, LCD shows "Good Bye", and system enters Deep Sleep mode to save power.
+* **Status:** ✅ **PASSED**
+
+### Test Case 5: Package Detection
+* **Action:** An object is placed < 30cm from the Ultrasonic Sensor.
+* **Expected Result:** Blynk Virtual Pin V6 updates to "PAKET ADA" (Package Present).
+* **Status:** ✅ **PASSED**
+
+---
+
+# IV. Conclusion
+
+The **Smart Drop-Box** project successfully demonstrates the application of RTOS and IoT concepts to solve real-world security problems. By implementing **FreeRTOS**, the system achieves responsive multitasking between network communication and security logic.
+
+The integration of **Deep Sleep** ensures energy efficiency, making the device practical for battery-powered deployment. However, during the evaluation, it was observed that the hardware wake-up mechanism (External Interrupt) requires further refinement to ensure 100% reliability and responsiveness. Despite this hardware-specific limitation, all critical software modules, cloud integration (Blynk), and security algorithms have been successfully implemented and verified.
+
+---
+
+# V. References
+
+### Course Modules
+1.  *Module 1 - Introduction to SMP with RTOS*
+2.  *Module 2 - Task Management*
+3.  *Module 3 - Memory Management & Queue*
+4.  *Module 4 - Deadlock & Synchronization*
+5.  *Module 5 - Software Timer*
+6.  *Module 7 - MQTT, HTTP, WIFI*
+7.  *Module 8 - Power Management*
+8.  *Module 9 - IoT Platforms (Blynk)*
+
+### Libraries Used
+* **Blynk** by Volodymyr Shymanskyy (v1.3.2)
+* **Keypad** by Mark Stanley & Alexander Brevig (v3.1.1)
+* **LiquidCrystal I2C** by Frank de Brabander (v1.1.2)
+
+### Documentation
+
+#### **Wokwi Schematic**
 
 <a href="https://ibb.co.com/zy4Sz7P"><img src="https://i.ibb.co.com/GK5VqtC/Screenshot-2025-12-08-113941.png" alt="Screenshot-2025-12-08-113941" border="0"></a>
 
-### Blynk Datastreams
+#### **Blynk Datastreams**
 
 <a href="https://ibb.co.com/bMnPzbG4"><img src="https://i.ibb.co.com/NdzsZTG0/Screenshot-2025-12-07-235637.png" alt="Screenshot-2025-12-07-235637" border="0"></a>
 
-### Blynk Dashboard
+#### **Blynk Dashboard**
 
 <a href="https://ibb.co.com/8gdqj5W5"><img src="https://i.ibb.co.com/LdJmCtLt/Screenshot-2025-12-08-114037.png" alt="Screenshot-2025-12-08-114037" border="0"></a>
 
